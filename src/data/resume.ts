@@ -82,6 +82,7 @@ export const skills: Skill[] = [
   { name: 'CloudFront', short: 'CF', branch: 'Infra / DevOps', level: 3, desc: 'S3 + CloudFront 배포를 운영하며, 서비스 특성에 맞는 인프라 비용 구조를 판단했습니다.' },
   { name: 'Nginx', short: 'Ng', branch: 'Infra / DevOps', level: 3, desc: '분산된 웹 서비스를 로컬에서 한 번에 실행할 수 있도록 라우팅 환경을 구성했습니다.' },
   { name: 'GitHub Actions', short: 'GA', branch: 'Infra / DevOps', level: 4, desc: '여러 프로젝트에서 CI/CD 파이프라인을 구축해 배포를 자동화했습니다.' },
+  { name: 'Sentry', short: 'Se', branch: 'Infra / DevOps', level: 3, desc: '팬더TV 도우미에서 Sentry로 에러를 모니터링하며 이슈 원인을 추적했습니다.' },
   { name: 'SQLite', short: 'SQ', branch: 'Database', level: 3, desc: 'Electron 앱의 로컬 캐싱 구조를 설계해 서버 호출을 줄였습니다.' },
   { name: 'MSSQL', short: 'MS', branch: 'Database', level: 2, desc: '.NET 기반 공장 대시보드와 정기 배송 쇼핑몰의 데이터 구조를 설계했습니다.' },
 ]
@@ -234,7 +235,7 @@ export const regions: Region[] = [
         id: 'pandatv-helper',
         title: '팬더TV 도우미',
         role: 'PO, 개발, 리팩터링',
-        stack: ['Next.js', 'IndexedDB', 'Zustand', 'Tailwind CSS', 'Centrifugo', 'React Query', 'GitHub Actions'],
+        stack: ['Next.js', 'IndexedDB', 'Zustand', 'Tailwind CSS', 'Centrifugo', 'React Query', 'GitHub Actions', 'Sentry'],
         problem: [
           '스파게티 코드와 잘못된 상태 관리로 불필요한 연산과 반복 로직이 발생해 사용자 렉과 성능 저하가 빈번했습니다.',
           '특히 IndexedDB의 잘못된 사용으로 불필요한 loop와 데이터 처리 비효율이 발생하고 있었습니다.',
@@ -246,6 +247,7 @@ export const regions: Region[] = [
           '복잡하게 얽힌 hook 구조 제거 및 상태 최소화',
           '불필요한 비즈니스 로직 및 오버코딩 제거',
           '코드 컨벤션 정의 및 프로젝트 전반 적용',
+          'Sentry 기반 에러 모니터링으로 이슈 원인 추적',
         ],
         rewards: ['re-rendering 90% 이상 감소', '리소스 사용량 70% 이상 감소', '사용자 체감 렉 90% 이상 감소', '이슈 대응 속도 및 유지보수 효율 향상'],
         lesson:
