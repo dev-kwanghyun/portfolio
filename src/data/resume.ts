@@ -17,6 +17,7 @@ export type Quest = {
   steps: string[]
   /** 보상 = 성과 */
   rewards: string[]
+  proof?: { label: string; url: string }
   /** 패시브 스킬 = 러닝 포인트 */
   lesson: string
   boss?: BossId
@@ -243,13 +244,14 @@ export const regions: Region[] = [
         crux: '구조적인 문제로 성능 저하와 유지보수 어려움이 동시에 발생하는 상태',
         approach: '부분적인 수정이 아닌 구조 단위에서 문제를 해결했습니다.',
         steps: [
-          'IndexedDB 구조 개선 및 불필요한 loop 제거',
+          'IndexedDB 래퍼 클래스 설계(연결 재사용, 인덱스 기반 조회, iframe 간 postMessage 동기화)로 불필요한 loop 제거',
           '복잡하게 얽힌 hook 구조 제거 및 상태 최소화',
           '불필요한 비즈니스 로직 및 오버코딩 제거',
           '코드 컨벤션 정의 및 프로젝트 전반 적용',
           'Sentry 기반 에러 모니터링으로 이슈 원인 추적',
         ],
-        rewards: ['re-rendering 90% 이상 감소', '리소스 사용량 70% 이상 감소', '사용자 체감 렉 90% 이상 감소', '이슈 대응 속도 및 유지보수 효율 향상'],
+        rewards: ['JS 힙 메모리 178MB → 39MB (78% 감소)', 'DOM 노드 11,251 → 871, 이벤트 리스너 2,745 → 220 (각 92% 감소)', 'CPU 사용률 19.5% → 7%', 're-rendering 90% 이상 감소', '이슈 대응 속도 및 유지보수 효율 향상'],
+        proof: { label: '개선 전후 비교와 코드 보기', url: 'https://github.com/dev-kwanghyun/indexDB' },
         lesson:
           '코드 컨벤션과 상태 관리 기준을 정립한 뒤 이슈 대응 속도와 팀 전체의 개발 효율이 눈에 띄게 달라졌습니다. 개인의 코딩 능력보다 팀이 공유하는 기준이 프로젝트 품질에 더 큰 영향을 준다는 것을 체감했습니다.',
         boss: 'hydra',

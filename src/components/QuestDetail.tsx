@@ -85,6 +85,16 @@ export function QuestDetail({ quest, label, onStartBoss }: Props) {
             </li>
           ))}
         </ul>
+        {quest.proof && (
+          <a
+            href={quest.proof.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-block text-sm text-sky underline underline-offset-4 hover:text-gold"
+          >
+            ▶ {quest.proof.label}
+          </a>
+        )}
       </Block>
 
       <Block icon={star} label="패시브 스킬 습득 · 러닝 포인트">
